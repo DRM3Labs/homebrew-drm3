@@ -2,37 +2,31 @@
 # brew tap drm3labs/drm3 && brew install --cask pistachio-desktop
 
 cask "pistachio-desktop" do
-  version "0.30.0"
-  sha256 "bbca0b34f8a8c03a32f0f8ad27537269f129ca72ec65e1b5a4f5bdc12f436844"
+  arch arm: "arm64", intel: "x86_64"
 
-  url "https://github.com/drm3labs/drm3-releases/releases/download/pistachio-desktop-v#{version}/Pistachio_#{version}_aarch64.dmg",
-      verified: "github.com/drm3labs/drm3-releases/"
+  version "1.1.0"
+  sha256 arm:   "fc86e892545b6b67d2e9ce3387b9bcce670c48b944fd2aceaa413d5bf33e8ea7",
+         intel: "dd04a927e4a28e8325eed933d63dbc190e530049dc192c7792430bbc688ba0e4"
+
+  url "https://github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client/releases/download/v#{version}/Pistachio-v#{version}-macos-#{arch}.dmg",
+      verified: "github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client/"
   name "Pistachio Desktop"
-  desc "Pistachio Desktop — DRM3's Morpheus-compatible P2P inference desktop app"
-  homepage "https://drm3.network"
+  desc "Pistachio Desktop: Morpheus-compatible P2P AI inference desktop app"
+  homepage "https://github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client"
 
-  # Only macOS — Linux users use the Formula
   depends_on macos: ">= :catalina"
 
   app "Pistachio.app"
 
-  # Expose the bundled pistachio CLI binary so `pistachio` works in terminal
-  binary "#{appdir}/Pistachio.app/Contents/MacOS/pistachio"
-
-  # Expose the desktop launcher binary
-  binary "#{appdir}/Pistachio.app/Contents/MacOS/pistachio-desktop"
-
   preflight do
-    # Remove quarantine from the DMG contents (no Apple Developer cert)
+    # Remove quarantine from the DMG contents (unsigned community build)
     system_command "/usr/bin/xattr",
                    args: ["-cr", "#{staged_path}/Pistachio.app"]
   end
 
   postflight do
-    ohai "Pistachio Desktop installed to /Applications and `pistachio` added to PATH"
-    ohai "Run: pistachio config set private-key && pistachio serve"
-    ohai "Or open Pistachio.app for the desktop experience"
-    ohai "CLI-only install available: brew install drm3labs/drm3/pistachio"
+    ohai "Pistachio Desktop installed to /Applications"
+    ohai "For the standalone CLI: brew install drm3labs/drm3/pistachio"
   end
 
   uninstall quit: "network.drm3.mor"

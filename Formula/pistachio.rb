@@ -1,36 +1,39 @@
 class Pistachio < Formula
-  desc "Pistachio — DRM3 P2P inference client CLI"
-  homepage "https://drm3.network"
-  version "0.32.0"
-  license :cannot_represent
+  desc "Pistachio P2P AI inference gateway and CLI for Morpheus"
+  homepage "https://github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client"
+  version "1.1.0"
+  license "MIT"
+
   on_macos do
     on_arm do
-      url "https://github.com/drm3labs/drm3-releases/releases/download/pistachio-v#{version}/pistachio-darwin-arm64",
-          verified: "github.com/drm3labs/drm3-releases/"
-      sha256 "fefd126501115fb92461a9f759729eba2f9ba0a23d11f0f06e0031fac08d622f"
+      url "https://github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client/releases/download/v#{version}/pistachio-v#{version}-aarch64-apple-darwin.tar.gz",
+          verified: "github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client/"
+      sha256 "eb6c3b9bbd603351bf534738dd0fc6382a3b916e8506db9daa5c882279c9ab24"
     end
     on_intel do
-      url "https://github.com/drm3labs/drm3-releases/releases/download/pistachio-v#{version}/pistachio-darwin-amd64",
-          verified: "github.com/drm3labs/drm3-releases/"
-      sha256 "7dcd88d94b8f8ec3e4e3b6435cb002b8f4a9eab93f794104667e447212afc810"
+      url "https://github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client/releases/download/v#{version}/pistachio-v#{version}-x86_64-apple-darwin.tar.gz",
+          verified: "github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client/"
+      sha256 "0699be975bba6547e45a9dc8704372b1cb25cb85b1e793f2657e5178172bcbf8"
     end
   end
+
   on_linux do
     on_arm do
-      url "https://github.com/drm3labs/drm3-releases/releases/download/pistachio-v#{version}/pistachio-linux-arm64",
-          verified: "github.com/drm3labs/drm3-releases/"
-      sha256 "ee7a031fea7a9da9e116cd6d6a59a757a68100aea21d103009aef5adc8b485f6"
+      url "https://github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client/releases/download/v#{version}/pistachio-v#{version}-aarch64-unknown-linux-gnu.tar.gz",
+          verified: "github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client/"
+      sha256 "8192a8ad1d33cbccfe6b31aa9abb63f3027d81f223e46d2a2a930a3a556036d8"
     end
     on_intel do
-      url "https://github.com/drm3labs/drm3-releases/releases/download/pistachio-v#{version}/pistachio-linux-amd64",
-          verified: "github.com/drm3labs/drm3-releases/"
-      sha256 "5925a96a48fd962ab949f264f837518c749438ee84e3baeb255a459bf6a62798"
+      url "https://github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client/releases/download/v#{version}/pistachio-v#{version}-x86_64-unknown-linux-gnu.tar.gz",
+          verified: "github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client/"
+      sha256 "fbfd16520a74d44d4c24111ddf32af0a565bb31f2fae6248a9be98f7429217f8"
     end
   end
+
   def install
-    binary = Dir["pistachio-*"].first || "pistachio"
-    bin.install binary => "pistachio"
+    bin.install "pistachio"
   end
+
   test do
     assert_match version.to_s, shell_output("#{bin}/pistachio --version")
   end

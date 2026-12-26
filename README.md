@@ -1,38 +1,34 @@
 # homebrew-drm3
 
-Homebrew tap for installing Pistachio on macOS and Linux.
+Homebrew tap for installing [Pistachio](https://github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client) (MIT open source) on macOS and Linux.
 
 ## Install
 
-### Desktop App (macOS — recommended)
-
-Installs the Pistachio desktop app + `pistachio` CLI in one command. No Gatekeeper warnings.
+### Desktop App (macOS)
 
 ```bash
 brew tap drm3labs/drm3
 brew install --cask pistachio-desktop
 ```
 
-This gives you:
-- **Pistachio.app** in `/Applications` — desktop UI with system tray
-- **`pistachio`** and **`pistachio-desktop`** CLIs in your PATH
+Installs **Pistachio.app** in `/Applications`.
 
-### CLI Only (macOS + Linux)
+### CLI (macOS + Linux)
 
 ```bash
 brew tap drm3labs/drm3
 brew install pistachio
 ```
 
-Both can be installed side by side — they share `~/.pistachio/config.toml`.
+Installs the standalone `pistachio` CLI binary in your `PATH`. Both can be installed side by side and share `~/.pistachio/config.toml`.
 
-## What's Here
+## Contents
 
 | Type | Name | Description |
 |------|------|-------------|
-| Cask | `pistachio-desktop` | Desktop app + CLI (macOS only) |
-| Formula | `pistachio` | CLI binary only (macOS + Linux) |
+| Cask | `pistachio-desktop` | Desktop app (`Pistachio.app`, macOS arm64 & x86_64) |
+| Formula | `pistachio` | Standalone CLI binary (macOS & Linux, arm64 & x86_64) |
 
-## Other Platforms
+## Source & Direct Downloads
 
-For Linux, Ubuntu, Chromebook, Windows (WSL2), and direct downloads see [drm3-releases](https://github.com/drm3labs/drm3-releases).
+Source code, Windows builds, SHA-256 checksums, and release notes are published at [DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client](https://github.com/DRM3Labs-OSS/pistachio-morpheus-ai-p2p-client/releases).
